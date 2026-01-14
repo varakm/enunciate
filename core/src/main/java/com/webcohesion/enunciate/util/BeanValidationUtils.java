@@ -52,6 +52,10 @@ public class BeanValidationUtils {
     OPTIONALS = Collections.unmodifiableSet(opts);
   }
 
+    public static boolean isNotNull(Element el) {
+        return isNotNull(el, true);
+    }
+
     public static boolean isNotNull(Element el, String ... ignoredValidationGroups) {
         return isNotNull(el, true, ignoredValidationGroups);
     }
