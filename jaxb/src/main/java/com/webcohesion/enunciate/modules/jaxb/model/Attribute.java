@@ -29,105 +29,105 @@ import javax.xml.namespace.QName;
  */
 public class Attribute extends Accessor {
 
-  private final XmlAttribute xmlAttribute;
+    private final XmlAttribute xmlAttribute;
 
-  public Attribute(javax.lang.model.element.Element delegate, TypeDefinition typedef, EnunciateJaxbContext context) {
-    super(delegate, typedef, context);
+    public Attribute(javax.lang.model.element.Element delegate, TypeDefinition typedef, EnunciateJaxbContext context) {
+        super(delegate, typedef, context);
 
-    xmlAttribute = getAnnotation(XmlAttribute.class);
-  }
-
-  // Inherited.
-  public String getName() {
-    String name = getSimpleName().toString();
-
-    if ((xmlAttribute != null) && (!"##default".equals(xmlAttribute.name()))) {
-      name = xmlAttribute.name();
+        xmlAttribute = getAnnotation(XmlAttribute.class);
     }
 
-    return name;
-  }
+    // Inherited.
+    public String getName() {
+        String name = getSimpleName().toString();
 
-  // Inherited.
-  public String getNamespace() {
-    String namespace = null;
+        if ((xmlAttribute != null) && (!"##default".equals(xmlAttribute.name()))) {
+            name = xmlAttribute.name();
+        }
 
-    if (getForm() == XmlNsForm.QUALIFIED) {
-      namespace = getTypeDefinition().getNamespace();
+        return name;
     }
 
-    if ((xmlAttribute != null) && (!"##default".equals(xmlAttribute.namespace()))) {
-      namespace = xmlAttribute.namespace();
+    // Inherited.
+    public String getNamespace() {
+        String namespace = null;
+
+        if (getForm() == XmlNsForm.QUALIFIED) {
+            namespace = getTypeDefinition().getNamespace();
+        }
+
+        if ((xmlAttribute != null) && (!"##default".equals(xmlAttribute.namespace()))) {
+            namespace = xmlAttribute.namespace();
+        }
+
+        return namespace;
     }
 
-    return namespace;
-  }
+    /**
+     * The form of this attribute.
+     *
+     * @return The form of this attribute.
+     */
+    public XmlNsForm getForm() {
+        XmlNsForm form = getTypeDefinition().getSchema().getAttributeFormDefault();
 
-  /**
-   * The form of this attribute.
-   *
-   * @return The form of this attribute.
-   */
-  public XmlNsForm getForm() {
-    XmlNsForm form = getTypeDefinition().getSchema().getAttributeFormDefault();
+        if (form == null || form == XmlNsForm.UNSET) {
+            form = XmlNsForm.UNQUALIFIED;
+        }
 
-    if (form == null || form == XmlNsForm.UNSET) {
-      form = XmlNsForm.UNQUALIFIED;
-    }
-    
-    return form;
-  }
-
-  /**
-   * Whether the form of this attribute is qualified.
-   *
-   * @return Whether the form of this attribute is qualified.
-   */
-  public boolean isFormQualified() {
-    return getForm() == XmlNsForm.QUALIFIED;
-  }
-
-
-  /**
-   * An attribute is a ref if its namespace differs from that of its type definition (JAXB spec 8.9.7.2).
-   *
-   * @return The ref or null.
-   */
-  @Override
-  public QName getRef() {
-    String typeNamespace = getTypeDefinition().getNamespace();
-    typeNamespace = typeNamespace == null ? "" : typeNamespace;
-    String namespace = getNamespace();
-    namespace = namespace == null ? "" : namespace;
-
-    if ((!namespace.equals(typeNamespace)) && (isFormQualified() || !"".equals(namespace))) {
-      return new QName(namespace, getName());
+        return form;
     }
 
-    return null;
-  }
-
-  /**
-   * Whether the attribute is required.
-   *
-   * @return Whether the attribute is required.
-   */
-  public boolean isRequired() {
-    boolean required = BeanValidationUtils.isNotNull(this);
-
-    if (xmlAttribute != null && !required) {
-      required = xmlAttribute.required();
+    /**
+     * Whether the form of this attribute is qualified.
+     *
+     * @return Whether the form of this attribute is qualified.
+     */
+    public boolean isFormQualified() {
+        return getForm() == XmlNsForm.QUALIFIED;
     }
 
-    return required || (getAccessorType().isPrimitive());
-  }
 
-  /**
-   * @return true
-   */
-  @Override
-  public boolean isAttribute() {
-    return true;
-  }
+    /**
+     * An attribute is a ref if its namespace differs from that of its type definition (JAXB spec 8.9.7.2).
+     *
+     * @return The ref or null.
+     */
+    @Override
+    public QName getRef() {
+        String typeNamespace = getTypeDefinition().getNamespace();
+        typeNamespace = typeNamespace == null ? "" : typeNamespace;
+        String namespace = getNamespace();
+        namespace = namespace == null ? "" : namespace;
+
+        if ((!namespace.equals(typeNamespace)) && (isFormQualified() || !"".equals(namespace))) {
+            return new QName(namespace, getName());
+        }
+
+        return null;
+    }
+
+    /**
+     * Whether the attribute is required.
+     *
+     * @return Whether the attribute is required.
+     */
+    public boolean isRequired() {
+        boolean required = BeanValidationUtils.isNotNull(this, getContext().getIgnoredValidationGroups());
+
+        if (xmlAttribute != null && !required) {
+            required = xmlAttribute.required();
+        }
+
+        return required || (getAccessorType().isPrimitive());
+    }
+
+    /**
+     * @return true
+     */
+    @Override
+    public boolean isAttribute() {
+        return true;
+    }
 
 }

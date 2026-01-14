@@ -23,49 +23,57 @@ import javax.xml.namespace.QName;
  */
 public class XmlPrimitiveType implements XmlType {
 
-  private final PrimitiveType type;
+    private final PrimitiveType type;
 
-  public XmlPrimitiveType(PrimitiveType delegate) {
-    this.type = delegate;
-  }
-
-  public String getName() {
-    switch (this.type.getKind()) {
-      case BOOLEAN:
-        return "boolean";
-      case BYTE:
-        return "byte";
-      case DOUBLE:
-        return "double";
-      case FLOAT:
-        return "float";
-      case INT:
-        return "int";
-      case LONG:
-        return "long";
-      case SHORT:
-        return "short";
-      case CHAR:
-        return "unsignedShort";
+    public XmlPrimitiveType(PrimitiveType delegate) {
+        this.type = delegate;
     }
 
-    return null;
-  }
+    public String getName() {
+        switch (this.type.getKind()) {
+            case BOOLEAN:
+                return "boolean";
+            case BYTE:
+                return "byte";
+            case DOUBLE:
+                return "double";
+            case FLOAT:
+                return "float";
+            case INT:
+                return "int";
+            case LONG:
+                return "long";
+            case SHORT:
+                return "short";
+            case CHAR:
+                return "unsignedShort";
+        }
 
-  public String getNamespace() {
-    return "http://www.w3.org/2001/XMLSchema";
-  }
+        return null;
+    }
 
-  public QName getQname() {
-    return new QName(getNamespace(), getName());
-  }
+    public String getNamespace() {
+        return "http://www.w3.org/2001/XMLSchema";
+    }
 
-  public boolean isAnonymous() {
-    return false;
-  }
+    public QName getQname() {
+        return new QName(getNamespace(), getName());
+    }
 
-  public boolean isSimple() {
-    return true;
-  }
+    public boolean isAnonymous() {
+        return false;
+    }
 
+    public boolean isSimple() {
+        return true;
+    }
+
+    /**
+     * The definition of this type is never restricted.
+     *
+     * @return The definition of this type is never restricted.
+     */
+    public boolean isRestricted() {
+        return false;
+    }
 }

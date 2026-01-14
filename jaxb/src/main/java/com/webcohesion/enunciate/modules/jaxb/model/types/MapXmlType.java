@@ -24,72 +24,80 @@ import javax.xml.namespace.QName;
  */
 public class MapXmlType implements XmlType {
 
-  private final XmlType keyType;
-  private final XmlType valueType;
+    private final XmlType keyType;
+    private final XmlType valueType;
 
-  public MapXmlType(XmlType keyType, XmlType valueType) {
-    this.keyType = keyType;
-    this.valueType = valueType;
-  }
+    public MapXmlType(XmlType keyType, XmlType valueType) {
+        this.keyType = keyType;
+        this.valueType = valueType;
+    }
 
-  /**
-   * @return null (anonymous)
-   */
-  public String getName() {
-    return null;
-  }
+    /**
+     * @return null (anonymous)
+     */
+    public String getName() {
+        return null;
+    }
 
-  /**
-   * @return null (default namespace)
-   */
-  public String getNamespace() {
-    return null;
-  }
+    /**
+     * @return null (default namespace)
+     */
+    public String getNamespace() {
+        return null;
+    }
 
-  /**
-   * @return null (anonymous)
-   */
-  public QName getQname() {
-    return null;
-  }
+    /**
+     * @return null (anonymous)
+     */
+    public QName getQname() {
+        return null;
+    }
 
-  /**
-   * @return true
-   */
-  public boolean isAnonymous() {
-    return true;
-  }
+    /**
+     * @return true
+     */
+    public boolean isAnonymous() {
+        return true;
+    }
 
-  /**
-   * @return false
-   */
-  public boolean isSimple() {
-    return false;
-  }
+    /**
+     * @return false
+     */
+    public boolean isSimple() {
+        return false;
+    }
 
-  /**
-   * @return true
-   */
-  public boolean isMap() {
-    return true;
-  }
+    /**
+     * @return true
+     */
+    public boolean isMap() {
+        return true;
+    }
 
-  /**
-   * The xml type of the key for the map.
-   *
-   * @return The xml type of the key for the map.
-   */
-  public XmlType getKeyType() {
-    return keyType;
-  }
+    /**
+     * The xml type of the key for the map.
+     *
+     * @return The xml type of the key for the map.
+     */
+    public XmlType getKeyType() {
+        return keyType;
+    }
 
-  /**
-   * The xml type of the value for the map.
-   *
-   * @return The xml type of the value for the map.
-   */
-  public XmlType getValueType() {
-    return valueType;
-  }
+    /**
+     * The xml type of the value for the map.
+     *
+     * @return The xml type of the value for the map.
+     */
+    public XmlType getValueType() {
+        return valueType;
+    }
 
+    /**
+     * The definition of this type is never restricted.
+     *
+     * @return The definition of this type is never restricted.
+     */
+    public boolean isRestricted() {
+        return false;
+    }
 }

@@ -16,18 +16,22 @@
 
 -->
 <enunciate>
-  <application root="https://www.thebestgenealogywebsite.com/genealogy"/>
-  <namespaces>
-    <namespace uri="http://enunciate.webcohesion.com/samples/genealogy/cite" id="cite"/>
-    <namespace uri="http://enunciate.webcohesion.com/samples/genealogy/data" id="data"/>
-    <namespace uri="http://enunciate.webcohesion.com/samples/full" id="full"/>
-  </namespaces>
-  <modules>
-    <idl>
-      <schema namespace="http://enunciate.webcohesion.com/samples/genealogy/cite" filename="cite.xsd"/>
-      <schema namespace="http://enunciate.webcohesion.com/samples/genealogy/data" filename="data.xsd"/>
-      <wsdl namespace="http://enunciate.webcohesion.com/samples/full" filename="full.wsdl"/>
-      <wsdl namespace="http://services.genealogy.samples.idl.enunciate.webcohesion.com/" filename="relationship.wsdl"/>
-    </idl>
-  </modules>
+    <application root="https://www.thebestgenealogywebsite.com/genealogy"/>
+    <namespaces>
+        <namespace uri="http://enunciate.webcohesion.com/samples/genealogy/cite" id="cite"/>
+        <namespace uri="http://enunciate.webcohesion.com/samples/genealogy/data" id="data"/>
+        <namespace uri="http://enunciate.webcohesion.com/samples/full" id="full"/>
+    </namespaces>
+    <modules>
+        <idl>
+            <schema namespace="http://enunciate.webcohesion.com/samples/genealogy/cite" filename="cite.xsd"/>
+            <schema namespace="http://enunciate.webcohesion.com/samples/genealogy/data" filename="data.xsd"/>
+            <wsdl namespace="http://enunciate.webcohesion.com/samples/full" filename="full.wsdl"/>
+            <wsdl namespace="http://services.genealogy.samples.idl.enunciate.webcohesion.com/" filename="relationship.wsdl"/>
+        </idl>
+        <jaxb>
+            <ignoredValidationGroup>com.webcohesion.enunciate.samples.idl.genealogy.services.IgnoredValidationGroup</ignoredValidationGroup>
+            <ignoredValidationGroup>com.webcohesion.enunciate.samples.idl.genealogy.services.IgnoredValidationGroup2</ignoredValidationGroup>
+        </jaxb>
+    </modules>
 </enunciate>

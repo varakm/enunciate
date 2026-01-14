@@ -15,6 +15,7 @@
  */
 package com.webcohesion.enunciate.modules.jaxb.model.types;
 
+import com.sun.xml.xsom.XSFacet;
 import com.webcohesion.enunciate.EnunciateException;
 import com.webcohesion.enunciate.javac.decorations.Annotations;
 import com.webcohesion.enunciate.javac.decorations.TypeMirrorDecorator;
@@ -22,7 +23,11 @@ import com.webcohesion.enunciate.javac.decorations.type.DecoratedTypeMirror;
 import com.webcohesion.enunciate.javac.decorations.type.TypeMirrorUtils;
 import com.webcohesion.enunciate.modules.jaxb.EnunciateJaxbContext;
 import com.webcohesion.enunciate.modules.jaxb.model.Accessor;
+import com.webcohesion.enunciate.modules.jaxb.model.Attribute;
+import com.webcohesion.enunciate.modules.jaxb.model.Element;
+import com.webcohesion.enunciate.modules.jaxb.model.Restriction;
 import com.webcohesion.enunciate.modules.jaxb.model.adapters.Adaptable;
+import com.webcohesion.enunciate.util.BeanValidationUtils;
 
 import javax.lang.model.element.PackageElement;
 import javax.lang.model.element.TypeElement;
@@ -153,5 +158,104 @@ public class XmlTypeFactory {
     componentType = componentType == null ? decorated : componentType;
     return componentType.accept(visitor, new XmlTypeVisitor.Context(context, decorated.isArray(), decorated.isCollection(), new LinkedList<String>()));
   }
+
+    public static XmlType decorateWithRestrictions(XmlType baseType, Accessor accessor, EnunciateJaxbContext context) {
+        List<Restriction> restrictions = getTypeRestrictions(baseType, accessor, context);
+        if (restrictions.isEmpty()) {
+            return baseType;
+        }
+        return new RestrictedXmlType(baseType, restrictions);
+    }
+
+    private static List<Restriction> getTypeRestrictions(XmlType baseType, Accessor accessor, EnunciateJaxbContext context) {
+        if (!(baseType instanceof KnownXmlType)) {
+            return Collections.emptyList();
+        }
+
+        boolean required = false;
+        if (accessor instanceof Element) {
+            required = ((Element) accessor).isRequired();
+        } else if (accessor instanceof Attribute) {
+            required = ((Attribute) accessor).isRequired();
+        }
+
+        String defaultValue = null;
+        if (accessor instanceof Element) {
+            defaultValue = ((Element) accessor).getDefaultValue();
+        }
+
+
+        KnownXmlType knownType = (KnownXmlType) baseType;
+
+        List<BeanValidationUtils.Constraint> constraints = BeanValidationUtils.collectConstraints(accessor, required, false, defaultValue, context.getContext().getProcessingEnvironment(), context.getIgnoredValidationGroups());
+        List<Restriction> restrictions = new ArrayList(constraints.size());
+        for (BeanValidationUtils.Constraint constraint : constraints) {
+            switch (constraint.getType()) {
+                case False: {
+                    addRestrictionIfSupported(new Restriction(XSFacet.FACET_PATTERN, "false"), restrictions, knownType);
+                    break;
+                }
+                case True: {
+                    addRestrictionIfSupported(new Restriction(XSFacet.FACET_PATTERN, "true"), restrictions, knownType);
+                    break;
+                }
+                case DecimalMax: {
+                    boolean inclusive = Boolean.TRUE.equals(constraint.getParams()[1]);
+                    addRestrictionIfSupported(new Restriction(inclusive ? XSFacet.FACET_MAXINCLUSIVE : XSFacet.FACET_MAXEXCLUSIVE, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    break;
+                }
+                case DecimalMin: {
+                    boolean inclusive = Boolean.TRUE.equals(constraint.getParams()[1]);
+                    addRestrictionIfSupported(new Restriction(inclusive ? XSFacet.FACET_MININCLUSIVE : XSFacet.FACET_MINEXCLUSIVE, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    break;
+                }
+                case Digits: {
+                    int integer = (Integer) constraint.getParams()[0];
+                    int fraction = (Integer) constraint.getParams()[1];
+
+                    addRestrictionIfSupported(new Restriction(XSFacet.FACET_TOTALDIGITS, String.valueOf(integer + fraction)), restrictions, knownType);
+                    addRestrictionIfSupported(new Restriction(XSFacet.FACET_FRACTIONDIGITS, String.valueOf(fraction)), restrictions, knownType);
+                    break;
+                }
+                case Max: {
+                    if (knownType.isFacetApplicable(XSFacet.FACET_MAXLENGTH)) {
+                        addRestrictionIfSupported(new Restriction(XSFacet.FACET_MAXLENGTH, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    } else {
+                        addRestrictionIfSupported(new Restriction(XSFacet.FACET_MAXINCLUSIVE, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    }
+                    break;
+                }
+                case Min: {
+                    if (knownType.isFacetApplicable(XSFacet.FACET_MINLENGTH)) {
+                        addRestrictionIfSupported(new Restriction(XSFacet.FACET_MINLENGTH, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    } else {
+                        addRestrictionIfSupported(new Restriction(XSFacet.FACET_MININCLUSIVE, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    }
+                    break;
+                }
+                case Regexp: {
+                    addRestrictionIfSupported(new Restriction(XSFacet.FACET_PATTERN, String.valueOf(constraint.getParams()[0])), restrictions, knownType);
+                    break;
+                }
+                case Size: {
+                    int max = (Integer) constraint.getParams()[0];
+                    int min = (Integer) constraint.getParams()[1];
+                    addRestrictionIfSupported(new Restriction(XSFacet.FACET_MAXLENGTH, String.valueOf(max)), restrictions, knownType);
+                    if (min > 0) {
+                        addRestrictionIfSupported(new Restriction(XSFacet.FACET_MINLENGTH, String.valueOf(min)), restrictions, knownType);
+                    }
+                    break;
+                }
+            }
+        }
+
+        return restrictions;
+    }
+
+    private static void addRestrictionIfSupported(Restriction restriction, List<Restriction> restrictions, KnownXmlType knownXmlType) {
+        if (knownXmlType.isFacetApplicable(restriction.getName())) {
+            restrictions.add(restriction);
+        }
+    }
 
 }

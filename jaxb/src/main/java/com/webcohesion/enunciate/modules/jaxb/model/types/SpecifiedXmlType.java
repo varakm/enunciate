@@ -25,55 +25,63 @@ import javax.xml.namespace.QName;
  */
 public class SpecifiedXmlType implements XmlType {
 
-  private final XmlSchemaType annotation;
+    private final XmlSchemaType annotation;
 
-  public SpecifiedXmlType(XmlSchemaType annotation) {
-    this.annotation = annotation;
-  }
+    public SpecifiedXmlType(XmlSchemaType annotation) {
+        this.annotation = annotation;
+    }
 
-  /**
-   * The specified name.
-   *
-   * @return The specified name.
-   */
-  public String getName() {
-    return annotation.name();
-  }
+    /**
+     * The specified name.
+     *
+     * @return The specified name.
+     */
+    public String getName() {
+        return annotation.name();
+    }
 
-  /**
-   * The specified namespace.
-   *
-   * @return The specified namespace.
-   */
-  public String getNamespace() {
-    return annotation.namespace();
-  }
+    /**
+     * The specified namespace.
+     *
+     * @return The specified namespace.
+     */
+    public String getNamespace() {
+        return annotation.namespace();
+    }
 
-  /**
-   * The qname.
-   *
-   * @return The qname.
-   */
-  public QName getQname() {
-    return new QName(getNamespace(), getName());
-  }
+    /**
+     * The qname.
+     *
+     * @return The qname.
+     */
+    public QName getQname() {
+        return new QName(getNamespace(), getName());
+    }
 
-  /**
-   * A specified type is never anonymous.
-   *
-   * @return A specified type is never anonymous.
-   */
-  public boolean isAnonymous() {
-    return false;
-  }
+    /**
+     * A specified type is never anonymous.
+     *
+     * @return A specified type is never anonymous.
+     */
+    public boolean isAnonymous() {
+        return false;
+    }
 
-  /**
-   * A specified type is assumed to be simple.
-   *
-   * @return true
-   */
-  public boolean isSimple() {
-    return true;
-  }
+    /**
+     * A specified type is assumed to be simple.
+     *
+     * @return true
+     */
+    public boolean isSimple() {
+        return true;
+    }
 
+    /**
+     * The definition of this type is never restricted.
+     *
+     * @return The definition of this type is never restricted.
+     */
+    public boolean isRestricted() {
+        return false;
+    }
 }

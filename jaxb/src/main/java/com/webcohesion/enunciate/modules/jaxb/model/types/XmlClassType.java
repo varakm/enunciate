@@ -26,72 +26,80 @@ import javax.xml.namespace.QName;
  */
 public class XmlClassType implements XmlType {
 
-  private final TypeDefinition typeDef;
+    private final TypeDefinition typeDef;
 
-  public XmlClassType(TypeDefinition typeDef) {
-    if (typeDef == null) {
-      throw new IllegalArgumentException("A type definition must be supplied.");
+    public XmlClassType(TypeDefinition typeDef) {
+        if (typeDef == null) {
+            throw new IllegalArgumentException("A type definition must be supplied.");
+        }
+
+        this.typeDef = typeDef;
     }
 
-    this.typeDef = typeDef;
-  }
-
-  /**
-   * The name of a class type depends on its type definition.
-   *
-   * @return The name of a class type depends on its type definition.
-   */
-  public String getName() {
-    return this.typeDef.getName();
-  }
-
-  /**
-   * The namespace of a class type depends on its type definition.
-   *
-   * @return The namespace of a class type depends on its type definition.
-   */
-  public String getNamespace() {
-    return this.typeDef.getNamespace();
-  }
-
-  /**
-   * The qname.
-   *
-   * @return The qname.
-   */
-  public QName getQname() {
-    String localPart = getName();
-    if (localPart == null) {
-      localPart = "";
+    /**
+     * The name of a class type depends on its type definition.
+     *
+     * @return The name of a class type depends on its type definition.
+     */
+    public String getName() {
+        return this.typeDef.getName();
     }
-    return new QName(getNamespace(), localPart);
-  }
 
-  /**
-   * Whether a class type is anonymous depends on its type definition.
-   *
-   * @return Whether this class type is anonymous.
-   */
-  public boolean isAnonymous() {
-    return this.typeDef.isAnonymous();
-  }
+    /**
+     * The namespace of a class type depends on its type definition.
+     *
+     * @return The namespace of a class type depends on its type definition.
+     */
+    public String getNamespace() {
+        return this.typeDef.getNamespace();
+    }
 
-  /**
-   * This type is simple if its type definition is simple.
-   *
-   * @return This type is simple if its type definition is simple.
-   */
-  public boolean isSimple() {
-    return this.typeDef.isSimple() || this.typeDef.isEnum();
-  }
+    /**
+     * The qname.
+     *
+     * @return The qname.
+     */
+    public QName getQname() {
+        String localPart = getName();
+        if (localPart == null) {
+            localPart = "";
+        }
+        return new QName(getNamespace(), localPart);
+    }
 
-  /**
-   * Get the type definition for this class type.
-   *
-   * @return The type definition for this class type.
-   */
-  public TypeDefinition getTypeDefinition() {
-    return typeDef;
-  }
+    /**
+     * Whether a class type is anonymous depends on its type definition.
+     *
+     * @return Whether this class type is anonymous.
+     */
+    public boolean isAnonymous() {
+        return this.typeDef.isAnonymous();
+    }
 
+    /**
+     * This type is simple if its type definition is simple.
+     *
+     * @return This type is simple if its type definition is simple.
+     */
+    public boolean isSimple() {
+        return this.typeDef.isSimple() || this.typeDef.isEnum();
+    }
+
+    /**
+     * Get the type definition for this class type.
+     *
+     * @return The type definition for this class type.
+     */
+    public TypeDefinition getTypeDefinition() {
+        return typeDef;
+    }
+
+    /**
+     * The definition of this type is never restricted.
+     *
+     * @return The definition of this type is never restricted.
+     */
+    public boolean isRestricted() {
+        return false;
+    }
 }

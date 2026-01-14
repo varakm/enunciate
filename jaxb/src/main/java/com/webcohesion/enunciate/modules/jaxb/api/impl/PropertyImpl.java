@@ -40,160 +40,160 @@ import java.util.Set;
  */
 public class PropertyImpl implements Property {
 
-  private final Accessor accessor;
-  private ApiRegistrationContext registrationContext;
+    private final Accessor accessor;
+    private ApiRegistrationContext registrationContext;
 
-  public PropertyImpl(Accessor accessor, ApiRegistrationContext registrationContext) {
-    this.accessor = accessor;
-    this.registrationContext = registrationContext;
-  }
-
-  @Override
-  public String getName() {
-    if (this.accessor.isValue()) {
-      return "(value)";
+    public PropertyImpl(Accessor accessor, ApiRegistrationContext registrationContext) {
+        this.accessor = accessor;
+        this.registrationContext = registrationContext;
     }
 
-    return this.accessor.getName();
-  }
+    @Override
+    public String getName() {
+        if (this.accessor.isValue()) {
+            return "(value)";
+        }
 
-  public String getType() {
-    return this.accessor.isAttribute() ? "attribute" : this.accessor.isValue() ? "(value)" : "element";
-  }
-
-  public PropertyMetadata getNamespaceInfo() {
-    return new PropertyMetadata(getNamespacePrefix(), getNamespace(), null);
-  }
-
-  public String getNamespacePrefix() {
-    String namespace = getNamespace();
-    String prefix = this.accessor.getContext().getNamespacePrefixes().get(namespace);
-    if (namespace == null || "".equals(namespace)) {
-      prefix = "";
-    }
-    return prefix;
-  }
-
-  public String getNamespace() {
-    return this.accessor.getNamespace();
-  }
-
-  @Override
-  public boolean isRequired() {
-    if (this.accessor instanceof Attribute) {
-      return ((Attribute) this.accessor).isRequired();
-    }
-    else if (this.accessor instanceof Value) {
-      return true;
-    }
-    else if (this.accessor instanceof Element) {
-      return ((Element) this.accessor).isRequired();
+        return this.accessor.getName();
     }
 
-    return false;
-  }
+    public String getType() {
+        return this.accessor.isAttribute() ? "attribute" : this.accessor.isValue() ? "(value)" : "element";
+    }
+
+    public PropertyMetadata getNamespaceInfo() {
+        return new PropertyMetadata(getNamespacePrefix(), getNamespace(), null);
+    }
+
+    public String getNamespacePrefix() {
+        String namespace = getNamespace();
+        String prefix = this.accessor.getContext().getNamespacePrefixes().get(namespace);
+        if (namespace == null || "".equals(namespace)) {
+            prefix = "";
+        }
+        return prefix;
+    }
+
+    public String getNamespace() {
+        return this.accessor.getNamespace();
+    }
+
+    @Override
+    public boolean isRequired() {
+        if (this.accessor instanceof Attribute) {
+            return ((Attribute) this.accessor).isRequired();
+        }
+        else if (this.accessor instanceof Value) {
+            return true;
+        }
+        else if (this.accessor instanceof Element) {
+            return ((Element) this.accessor).isRequired();
+        }
+
+        return false;
+    }
 
   @Override
   public boolean isReadOnly() {
     return accessor.getAnnotation(ReadOnly.class) != null || accessor.getJavaDoc().get("readonly") != null;
   }
 
-  public String getMinMaxOccurs() {
-    String minMaxOccurs = null;
+    public String getMinMaxOccurs() {
+        String minMaxOccurs = null;
 
-    if (this.accessor instanceof Attribute) {
-      minMaxOccurs = String.format("%s/1", ((Attribute) this.accessor).isRequired() ? "1" : "0");
-    }
-    else if (this.accessor instanceof Value) {
-      minMaxOccurs = "0/1";
-    }
-    else if (this.accessor instanceof Element) {
-      minMaxOccurs = String.format("%s/%s", ((Element)this.accessor).getMinOccurs(), ((Element)this.accessor).getMaxOccurs());
-    }
+        if (this.accessor instanceof Attribute) {
+            minMaxOccurs = String.format("%s/1", ((Attribute) this.accessor).isRequired() ? "1" : "0");
+        }
+        else if (this.accessor instanceof Value) {
+            minMaxOccurs = "0/1";
+        }
+        else if (this.accessor instanceof Element) {
+            minMaxOccurs = String.format("%s/%s", ((Element)this.accessor).getMinOccurs(), ((Element)this.accessor).getMaxOccurs());
+        }
 
-    return minMaxOccurs;
-  }
-
-  public String getDefaultValue() {
-    String defaultValue = null;
-    if (this.accessor instanceof Element) {
-      defaultValue = ((Element) this.accessor).getDefaultValue();
-    }
-    return defaultValue;
-  }
-
-  public String getConstraints() {
-    boolean required = false;
-    if (this.accessor instanceof Element) {
-        required = ((Element) this.accessor).isRequired();
-    } else if (this.accessor instanceof Attribute) {
-        required = ((Attribute) this.accessor).isRequired();
-    }
-    return BeanValidationUtils.describeConstraints(this.accessor, required, false, getDefaultValue(), accessor.getContext().getContext().getProcessingEnvironment());
-  }
-
-  @Override
-  public String getDescription() {
-    JavaDoc doc = this.accessor.getJavaDoc(this.registrationContext.getTagHandler());
-
-    String description = doc.toString();
-
-    if (description.trim().isEmpty()) {
-      description = null;
+        return minMaxOccurs;
     }
 
-    if (description == null) {
-      JavaDoc.JavaDocTagList tags = doc.get("return");
-      if (tags != null && !tags.isEmpty()) {
-        description = tags.toString();
-      }
+    public String getDefaultValue() {
+        String defaultValue = null;
+        if (this.accessor instanceof Element) {
+            defaultValue = ((Element) this.accessor).getDefaultValue();
+        }
+        return defaultValue;
     }
 
-    return description;
-  }
+    public String getConstraints() {
+        boolean required = false;
+        if (this.accessor instanceof Element) {
+            required = ((Element) this.accessor).isRequired();
+        } else if (this.accessor instanceof Attribute) {
+            required = ((Attribute) this.accessor).isRequired();
+        }
+        return BeanValidationUtils.describeConstraints(this.accessor, required, false, getDefaultValue(), accessor.getContext().getContext().getProcessingEnvironment(), this.accessor.getContext().getIgnoredValidationGroups());
+    }
 
-  public boolean isAttribute() {
-    return this.accessor.isAttribute();
-  }
+    @Override
+    public String getDescription() {
+        JavaDoc doc = this.accessor.getJavaDoc(this.registrationContext.getTagHandler());
 
-  @Override
-  public DataTypeReference getDataType() {
+        String description = doc.toString();
+
+        if (description.trim().isEmpty()) {
+            description = null;
+        }
+
+        if (description == null) {
+            JavaDoc.JavaDocTagList tags = doc.get("return");
+            if (tags != null && !tags.isEmpty()) {
+                description = tags.toString();
+            }
+        }
+
+        return description;
+    }
+
+    public boolean isAttribute() {
+        return this.accessor.isAttribute();
+    }
+
+    @Override
+    public DataTypeReference getDataType() {
     return new DataTypeReferenceImpl(accessor.getXmlType(), accessor.isCollectionType(), registrationContext);
-  }
+    }
 
-  @Override
-  public String getDeprecated() {
+    @Override
+    public String getDeprecated() {
     return ElementUtils.findDeprecationMessage(this.accessor, this.registrationContext.getTagHandler());
-  }
+    }
 
-  @Override
-  public <A extends Annotation> A getAnnotation(Class<A> annotationType) {
-    return this.accessor.getAnnotation(annotationType);
-  }
+    @Override
+    public <A extends Annotation> A getAnnotation(Class<A> annotationType) {
+        return this.accessor.getAnnotation(annotationType);
+    }
 
-  @Override
-  public Map<String, AnnotationMirror> getAnnotations() {
-    return this.accessor.getAnnotations();
-  }
+    @Override
+    public Map<String, AnnotationMirror> getAnnotations() {
+        return this.accessor.getAnnotations();
+    }
 
-  @Override
-  public Set<Facet> getFacets() {
-    return this.accessor.getFacets();
-  }
+    @Override
+    public Set<Facet> getFacets() {
+        return this.accessor.getFacets();
+    }
 
-  @Override
-  public JavaDoc getJavaDoc() {
-    return this.accessor.getJavaDoc(this.registrationContext.getTagHandler());
-  }
+    @Override
+    public JavaDoc getJavaDoc() {
+        return this.accessor.getJavaDoc(this.registrationContext.getTagHandler());
+    }
 
-  @Override
-  public Set<String> getStyles() {
-    return Styles.gatherStyles(this.accessor, this.accessor.getContext().getContext().getConfiguration().getAnnotationStyles());
-  }
+    @Override
+    public Set<String> getStyles() {
+        return Styles.gatherStyles(this.accessor, this.accessor.getContext().getContext().getConfiguration().getAnnotationStyles());
+    }
 
-  @Override
-  public String getSince() {
-    JavaDoc.JavaDocTagList sinceTags = getJavaDoc().get("since");
-    return sinceTags == null ? null : sinceTags.toString();
-  }
+    @Override
+    public String getSince() {
+        JavaDoc.JavaDocTagList sinceTags = getJavaDoc().get("since");
+        return sinceTags == null ? null : sinceTags.toString();
+    }
 }

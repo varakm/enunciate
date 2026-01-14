@@ -15,7 +15,14 @@
  */
 package com.webcohesion.enunciate.modules.jaxb.model.types;
 
+//import com.sun.xml.internal.xsom.XSFacet;
+
+import com.sun.xml.xsom.XSFacet;
+
 import javax.xml.namespace.QName;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Set of known xml types.
@@ -24,109 +31,122 @@ import javax.xml.namespace.QName;
  */
 public enum KnownXmlType implements XmlType {
 
-  //known xml-schema types.
-  STRING("string", "http://www.w3.org/2001/XMLSchema"),
-  NORMALIZED_STRING("normalizedString", "http://www.w3.org/2001/XMLSchema"),
-  TOKEN("token", "http://www.w3.org/2001/XMLSchema"),
-  BASE64_BINARY("base64Binary", "http://www.w3.org/2001/XMLSchema"),
-  HEX_BINARY("hexBinary", "http://www.w3.org/2001/XMLSchema"),
-  INTEGER("integer", "http://www.w3.org/2001/XMLSchema"),
-  POSITIVE_INTEGER("positiveInteger", "http://www.w3.org/2001/XMLSchema"),
-  NEGATIVE_INTEGER("negativeInteger", "http://www.w3.org/2001/XMLSchema"),
-  NONPOSITIVE_INTEGER("nonPositiveInteger", "http://www.w3.org/2001/XMLSchema"),
-  NONNEGATIVE_INTEGER("nonNegativeInteger", "http://www.w3.org/2001/XMLSchema"),
-  LONG("long", "http://www.w3.org/2001/XMLSchema"),
-  UNSIGNED_LONG("unsignedLong", "http://www.w3.org/2001/XMLSchema"),
-  INT("int", "http://www.w3.org/2001/XMLSchema"),
-  UNSIGNED_INT("unsignedInt", "http://www.w3.org/2001/XMLSchema"),
-  SHORT("short", "http://www.w3.org/2001/XMLSchema"),
-  UNSIGNED_SHORT("unsignedShort", "http://www.w3.org/2001/XMLSchema"),
-  BYTE("byte", "http://www.w3.org/2001/XMLSchema"),
-  UNSIGNED_BYTE("unsignedByte", "http://www.w3.org/2001/XMLSchema"),
-  DECIMAL("decimal", "http://www.w3.org/2001/XMLSchema"),
-  FLOAT("float", "http://www.w3.org/2001/XMLSchema"),
-  DOUBLE("double", "http://www.w3.org/2001/XMLSchema"),
-  BOOLEAN("boolean", "http://www.w3.org/2001/XMLSchema"),
-  DURATION("duration", "http://www.w3.org/2001/XMLSchema"),
-  DATE_TIME("dateTime", "http://www.w3.org/2001/XMLSchema"),
-  DATE("date", "http://www.w3.org/2001/XMLSchema"),
-  TIME("time", "http://www.w3.org/2001/XMLSchema"),
-  GYEAR("gYear", "http://www.w3.org/2001/XMLSchema"),
-  GYEAR_MONTH("gYearMonth", "http://www.w3.org/2001/XMLSchema"),
-  GMONTH("gMonth", "http://www.w3.org/2001/XMLSchema"),
-  GMONTH_DAY("gMonthDay", "http://www.w3.org/2001/XMLSchema"),
-  GDAY("gDay", "http://www.w3.org/2001/XMLSchema"),
-  NAME("Name", "http://www.w3.org/2001/XMLSchema"),
-  QNAME("QName", "http://www.w3.org/2001/XMLSchema"),
-  NCNAME("NCName", "http://www.w3.org/2001/XMLSchema"),
-  ANY_URI("anyURI", "http://www.w3.org/2001/XMLSchema"),
-  ANY_SIMPLE_TYPE("anySimpleType", "http://www.w3.org/2001/XMLSchema"),
-  ANY_TYPE("anyType", "http://www.w3.org/2001/XMLSchema"),
-  LANGUAGE("language", "http://www.w3.org/2001/XMLSchema"),
-  ID("ID", "http://www.w3.org/2001/XMLSchema"),
-  IDREF("IDREF", "http://www.w3.org/2001/XMLSchema"),
-  IDREFS("IDREFS", "http://www.w3.org/2001/XMLSchema"),
-  ENTITY("ENTITY", "http://www.w3.org/2001/XMLSchema"),
-  ENTITIES("ENTITIES", "http://www.w3.org/2001/XMLSchema"),
-  NOTATION("NOTATION", "http://www.w3.org/2001/XMLSchema"),
-  NMTOKEN("NMTOKEN", "http://www.w3.org/2001/XMLSchema"),
-  NMTOKENS("NMTOKENS", "http://www.w3.org/2001/XMLSchema"),
+    //known xml-schema types.
+    STRING("string", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    NORMALIZED_STRING("normalizedString", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    TOKEN("token", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    BASE64_BINARY("base64Binary", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    HEX_BINARY("hexBinary", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    INTEGER("integer", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    POSITIVE_INTEGER("positiveInteger", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    NEGATIVE_INTEGER("negativeInteger", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    NONPOSITIVE_INTEGER("nonPositiveInteger", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    NONNEGATIVE_INTEGER("nonNegativeInteger", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    LONG("long", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    UNSIGNED_LONG("unsignedLong", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    INT("int", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    UNSIGNED_INT("unsignedInt", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    SHORT("short", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    UNSIGNED_SHORT("unsignedShort", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    BYTE("byte", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    UNSIGNED_BYTE("unsignedByte", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    DECIMAL("decimal", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_TOTALDIGITS, XSFacet.FACET_FRACTIONDIGITS, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    FLOAT("float", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    DOUBLE("double", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    BOOLEAN("boolean", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_PATTERN),
+    DURATION("duration", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    DATE_TIME("dateTime", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    DATE("date", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    TIME("time", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    GYEAR("gYear", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    GYEAR_MONTH("gYearMonth", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    GMONTH("gMonth", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    GMONTH_DAY("gMonthDay", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    GDAY("gDay", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE, XSFacet.FACET_MAXINCLUSIVE, XSFacet.FACET_MAXEXCLUSIVE, XSFacet.FACET_MININCLUSIVE, XSFacet.FACET_MINEXCLUSIVE),
+    NAME("Name", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    QNAME("QName", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    NCNAME("NCName", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    ANY_URI("anyURI", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    ANY_SIMPLE_TYPE("anySimpleType", "http://www.w3.org/2001/XMLSchema"),
+    ANY_TYPE("anyType", "http://www.w3.org/2001/XMLSchema"),
+    LANGUAGE("language", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    ID("ID", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    IDREF("IDREF", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    IDREFS("IDREFS", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    ENTITY("ENTITY", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    ENTITIES("ENTITIES", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    NOTATION("NOTATION", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    NMTOKEN("NMTOKEN", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
+    NMTOKENS("NMTOKENS", "http://www.w3.org/2001/XMLSchema", XSFacet.FACET_LENGTH, XSFacet.FACET_MINLENGTH, XSFacet.FACET_MAXLENGTH, XSFacet.FACET_PATTERN, XSFacet.FACET_ENUMERATION, XSFacet.FACET_WHITESPACE),
 
-  //others...
-  SWAREF("swaRef", "http://ws-i.org/profiles/basic/1.1/xsd");
+    //others...
+    SWAREF("swaRef", "http://ws-i.org/profiles/basic/1.1/xsd");
 
-  private final String name;
-  private final String namespace;
+    private final String name;
+    private final String namespace;
+    private final Set<String> applicableFacets;
 
-  KnownXmlType(String name, String namespace) {
-    this.name = name;
-    this.namespace = namespace;
-  }
+    KnownXmlType(String name, String namespace, String ... applicableFacets) {
+        this.name = name;
+        this.namespace = namespace;
+        this.applicableFacets = new HashSet<String>(Arrays.asList(applicableFacets));
+    }
 
-  /**
-   * The name of the known type.
-   *
-   * @return The name of the known type.
-   */
-  public String getName() {
-    return name;
-  }
+    /**
+     * The name of the known type.
+     *
+     * @return The name of the known type.
+     */
+    public String getName() {
+        return name;
+    }
 
-  /**
-   * The name of the known type.
-   *
-   * @return The name of the known type.
-   */
-  public String getNamespace() {
-    return namespace;
-  }
+    /**
+     * The name of the known type.
+     *
+     * @return The name of the known type.
+     */
+    public String getNamespace() {
+        return namespace;
+    }
 
-  /**
-   * The qname of the known type.
-   *
-   * @return The qname of the known type.
-   */
-  public QName getQname() {
-    return new QName(getNamespace(), getName());
-  }
+    /**
+     * The qname of the known type.
+     *
+     * @return The qname of the known type.
+     */
+    public QName getQname() {
+        return new QName(getNamespace(), getName());
+    }
 
-  /**
-   * The definition of this type is never anonymous.
-   *
-   * @return The definition of this type is never anonymous.
-   */
-  public boolean isAnonymous() {
-    return false;
-  }
+    /**
+     * The definition of this type is never anonymous.
+     *
+     * @return The definition of this type is never anonymous.
+     */
+    public boolean isAnonymous() {
+        return false;
+    }
 
-  /**
-   * The only known type that is not simple is xs:anyType.
-   *
-   * @return true
-   */
-  public boolean isSimple() {
-    return !equals(KnownXmlType.ANY_TYPE);
-  }
+    /**
+     * The only known type that is not simple is xs:anyType.
+     *
+     * @return true
+     */
+    public boolean isSimple() {
+        return !equals(KnownXmlType.ANY_TYPE);
+    }
 
+    /**
+     * The definition of this type is never restricted.
+     *
+     * @return The definition of this type is never restricted.
+     */
+    public boolean isRestricted() {
+        return false;
+    }
 
+    public boolean isFacetApplicable(String facet) {
+        return applicableFacets.contains(facet);
+    }
 }

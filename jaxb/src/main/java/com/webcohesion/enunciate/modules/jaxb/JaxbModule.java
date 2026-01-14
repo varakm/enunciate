@@ -71,6 +71,10 @@ public class JaxbModule extends BasicProviderModule implements TypeDetectingModu
     return this.config.getBoolean("[@disableExamples]", false);
   }
 
+    public String [] getIgnoredValidationGroups() {
+        return this.config.getStringArray("ignoredValidationGroup");
+    }
+
   @Override
   public void setDefaultDataTypeDetectionStrategy(DataTypeDetectionStrategy strategy) {
     this.defaultDataTypeDetectionStrategy = strategy;
@@ -101,7 +105,7 @@ public class JaxbModule extends BasicProviderModule implements TypeDetectingModu
 
   @Override
   public void call(EnunciateContext context) {
-    this.jaxbContext = new EnunciateJaxbContext(context, isDisableExamples(), getExternalExamples());
+    this.jaxbContext = new EnunciateJaxbContext(context, isDisableExamples(), getIgnoredValidationGroups(), getExternalExamples());
     DataTypeDetectionStrategy detectionStrategy = getDataTypeDetectionStrategy();
     switch (detectionStrategy) {
       case aggressive:
